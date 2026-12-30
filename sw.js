@@ -1,5 +1,5 @@
 "use strict";
-const SCOPE=new URL(self.registration.scope), PREFIX='gf-learning:'+SCOPE.pathname+':', CACHE=PREFIX+'v4.0';
+const SCOPE=new URL(self.registration.scope), PREFIX='gf-learning:'+SCOPE.pathname+':', CACHE=PREFIX+'v5.4';
 const CORE=['./','./index.html','./manifest.webmanifest','./logo-gf.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(x=>new Request(new URL(x,SCOPE),{cache:'reload'}))))));
 self.addEventListener('message',e=>{if(e.data?.type==='GF_ACTIVATE')e.waitUntil(self.skipWaiting())});
