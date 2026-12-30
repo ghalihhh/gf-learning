@@ -1,21 +1,7 @@
-'use strict';
-const PREFIX='gf-learning:'+new URL(self.registration.scope).pathname+':';
-const CACHE=PREFIX+'v3.1';
+"use strict";
+const SCOPE=new URL(self.registration.scope), PREFIX='gf-learning:'+SCOPE.pathname+':', CACHE=PREFIX+'v4.0';
 const CORE=['./','./index.html','./manifest.webmanifest','./logo-gf.png','./icon-192.png','./icon-512.png'];
-const SCOPE=new URL(self.registration.scope);
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',event=>{
- const request=event.request,url=new URL(request.url);
- if(request.method!=='GET'||url.origin!==SCOPE.origin||!url.pathname.startsWith(SCOPE.pathname))return;
- if(request.mode==='navigate'&&(url.pathname===SCOPE.pathname||url.pathname===SCOPE.pathname+'index.html')){
-   event.respondWith((async()=>{
-      const cache=await caches.open(CACHE);
-      try{const response=await fetch(request);if(!response.ok)throw new Error('Network response not OK');await cache.put('./index.html',response.clone());return response}
-      catch(error){return await cache.match('./index.html')||await cache.match('./')||Response.error()}
-   })());return
- }
- if(CORE.some(path=>new URL(path,SCOPE).pathname===url.pathname)){
-    event.respondWith(caches.open(CACHE).then(async cache=>await cache.match(request,{ignoreSearch:true})||fetch(request))); 
- }
-});
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(x=>new Request(new URL(x,SCOPE),{cache:'reload'}))))));
+self.addEventListener('message',e=>{if(e.data?.type==='GF_ACTIVATE')e.waitUntil(self.skipWaiting())});
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(PREFIX)&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==SCOPE.origin||!u.pathname.startsWith(SCOPE.pathname))return;const nav=r.mode==='navigate'&&(u.pathname===SCOPE.pathname||u.pathname===SCOPE.pathname+'index.html');const asset=CORE.find(x=>new URL(x,SCOPE).pathname===u.pathname);if(!nav&&!asset)return;e.respondWith((async()=>{const c=await caches.open(CACHE);return await c.match(new URL(nav?'./index.html':asset,SCOPE).href)||fetch(r)})())});
