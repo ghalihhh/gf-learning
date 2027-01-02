@@ -1,4 +1,4 @@
-# GF Digital Academy v5.4
+# GF Digital Academy v6.0
 Kelas PMI Kaohsiung, 3, 10, 17, 24 Januari 2027, pukul 10–12. Instruktur Muhammad Ghalih.
 
 ## Peserta
@@ -55,3 +55,39 @@ Rekomendasi lokal enam bidang, berdasarkan minimal empat jawaban bank soal berbe
 
 ## v5.4 — Advanced Practical Simulations
 Enam simulasi interaktif baru: pemindahan file, email profesional (tidak mengirim email), formula spreadsheet terbatas tanpa eval, prompt dan verifikasi draf AI fiktif, tiga skenario keamanan, dan perhitungan usaha contoh. Status lulus latihan (gf-sim54-v1) disimpan lokal serta terintegrasi dengan cadangan/pemulihan dan hapus seluruh progres. Input latihan tidak disimpan. Semua opsional dan tidak memengaruhi empat modul, 12 tugas, skor kuis minimal 3/5 atau checklist PNG. Perbaikan v5.3: peta adaptif memeriksa ID bank soal yang benar di enam bidang dan fitur hapus seluruh progres juga menghapus data instruktur, tantangan 30 hari dan preferensi adaptif. Tidak ada server, login, API AI, atau transaksi. Semua angka dan skenario bisnis bersifat edukatif.
+
+## v5.5 — Learning Gamification
+Dashboard pencapaian pribadi: hingga 1.250 XP, 6 level, 9 lencana, rincian poin, kartu beranda dan rekomendasi misi. XP dihitung ulang dari progres yang sudah ada (12 tugas × 10, 4 kuis lulus × 30, 4 modul selesai × 50, 72 soal bank dengan jawaban terakhir benar × 5, 30 tantangan × 10, 6 simulasi × 25). Tidak menggunakan penghitung klik atau menyimpan XP terpisah; progres lama dan cadangan tetap berlaku. Poin dan lencana dapat berkurang ketika progres dibatalkan atau jawaban terakhir berubah. Level tidak membatasi materi. Tidak ada leaderboard, uang, login, atau pengiriman data. Tantangan tidak harus selesai pada hari berurutan. XP bersifat opsional dan tidak memengaruhi persyaratan checklist, nama untuk sertifikat, maupun verifikasi admin. Jika penyimpanan privat tidak tersedia, sebagian capaian mungkin tidak dihitung. Periksa ulang pada browser setelah publikasi.
+
+
+## v5.6
+Business Lab: validasi ide, kalkulator bulanan, skenario penjualan ±20%, rencana pemasaran, ekspor TXT. Penyimpanan lokal terpisah; ekspor TXT sebagai cadangan. Tidak mengubah XP atau sertifikat.
+
+## v5.7
+Bahan ajar: empat pertemuan, empat jenis bahan, cetak browser dan ekspor TXT. Kunci publik; tidak mengubah sertifikat.
+
+## v5.8
+32 istilah, 12 frasa, pencarian, favorit lokal, audio perangkat dan kuis sesi. Favorit terpisah dari backup utama. Tidak mengubah sertifikat.
+
+## v5.9 — Performance & Accessibility
+- Navigasi dikelompokkan menjadi enam kategori, dengan pencarian menu dan indikator jumlah hasil. Fokus keyboard berpindah ke judul halaman; Escape menutup menu mobile; tautan lewati navigasi menuju materi.
+- Ukuran teks global 100/115/130% dapat dipilih di header; memakai preferensi ukuran lama. CSS menghormati reduced-motion dan meningkatkan ukuran target sentuh serta keterbacaan tema gelap. Perlu verifikasi pembaca layar dan perangkat nyata sebelum menyatakan kesesuaian aksesibilitas formal.
+- Kamus tetap 44 entri; dirender ketika dibuka dan maksimal 12 per halaman, pencarian pinyin toleran aksen. Audio tetap bergantung suara sistem.
+- Logo resmi pada paket GitHub menggunakan file lokal yang sama; preview HTML tetap menyematkan logo untuk dibuka sebagai file tunggal. PWA precache index sekali, root dan index memakai cache yang sama; pemeriksaan offline memerlukan cache lengkap dan controller aktif. Instalasi PWA memerlukan HTTPS atau localhost.
+- Backup JSON kini mencakup Business Lab, favorit bahasa, dan empat kunci catatan karier; backup lama yang tidak memiliki kunci tambahan mempertahankan data yang sudah ada. Pemulihan memvalidasi sebelum menulis, mencoba rollback jika gagal, dan tidak menyentuh kunci situs lain. Batas file 2 MB. Pemeriksaan penyimpanan lokal tersedia di beranda. Penghapusan semua data GF memakai allowlist yang sama. Data instruktur dan skor pre/post-test divalidasi saat dibaca.
+- Materi utama, 12 tugas, kuis 3/5 dan checklist PNG bernama peserta tetap sama. XP tidak berubah. Sertifikat diterbitkan admin setelah verifikasi manual, bukan oleh aplikasi.
+
+## v6.0 — Professional Edition
+- Dasbor peserta dengan jumlah pertemuan, praktik, kuis lulus, status kartu dan langkah berikutnya. Tombol mengarahkan peserta ke langkah yang diperlukan, tanpa menandai selesai otomatis.
+- Ruang belajar tambahan terorganisasi; navigasi, pencarian, seluruh materi dan fitur versi sebelumnya tetap tersedia.
+- Cetak halaman aktif sebagai default; pusat bahan ajar memiliki pilihan cetak empat modul atau kunci kuis terpisah. Cetak rencana instruktur tidak menyertakan panel catatan/evaluasi lainnya.
+- Checklist PNG tetap bukan sertifikat; syarat 4 pertemuan, 12 praktik, skor minimal 3/5 tiap kuis dan konfirmasi nama tidak berubah.
+- Kunci localStorage lama tetap dipakai; cache offline baru v6.0.
+
+### Validasi sebelum publikasi
+- Lulus pemeriksaan sintaks 30 skrip HTML dan service worker.
+- Lulus pengujian logika JavaScript dengan DOM tiruan: 30 menu dalam 6 kelompok, pencarian dan tombol aksesibilitas; progres 0–100%, navigasi ke tahap materi/praktik/kuis/penyelesaian, penolakan skor 2/5, penerimaan 3/5, penguncian checklist sampai 12 tugas, empat pertemuan selesai dan nama dikonfirmasi.
+- Lulus uji regresi cadangan/pulihkan, data rusak, enam simulasi, bank soal 72 ID, skor adaptif dan pencapaian, kamus 44 entri dan favorit, event service worker serta pembersihan cache dalam scope repo (lingkungan tiruan).
+- Canvas nyata menghasilkan checklist PNG 1200 × 1807 piksel memakai logo resmi. Tidak ada sertifikat otomatis.
+- Mode cetak terpisah lulus uji perubahan class dan reset afterprint. Tata letak cetak, perangkat iPhone/Android, PWA offline dan unduhan melalui UI perlu diuji di browser nyata; binary Chromium tidak tersedia pada lingkungan pengujian.
+- Sebelum mengganti versi live: deploy ke repo yang benar, pastikan logo muncul dan coba satu peserta fiktif dari awal sampai PNG. Jangan kirim data peserta nyata ke repository publik. Hapus data uji hanya pada profil browser pengujian.
