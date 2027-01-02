@@ -191,3 +191,22 @@ Sembilan sumber praktik, direktori eksternal, rencana proyek, enam indikator kes
 
 ## v8.0 Professional Plus Edition (RC)
 Dashboard sepuluh pusat dengan pencarian lokal dan 29 tautan navigasi. Seluruh kunci data dan persyaratan checklist dipertahankan. Backup sebelum pembaruan; unggah semua file ke root GitHub Pages. Rollback: unggah paket v7.9 lengkap dan perbarui cache melalui menu aplikasi. Belum diuji pada browser/perangkat nyata.
+
+## v8.0.3 — Functional Testing & Bug Fixes
+- Memperbaiki pencarian dashboard: kata kunci Indonesia `sertifikat` kini menemukan Certificate Center; hasil kosong memberikan petunjuk.
+- Cache PWA diperbarui ke v8.0.3; kunci penyimpanan tidak diubah.
+- Jalankan `node regression-dashboard80.js`, `node regression-test.js`, dan `node regression-classroom72.js` dari direktori paket.
+- Pengujian dashboard memakai simulasi DOM Node, bukan browser nyata. Chromium gagal menyelesaikan uji awal dalam batas waktu. Uji perangkat, PNG, dan offline masih diperlukan.
+- Rollback: ekspor backup terlebih dahulu, unggah ulang paket v8.0 lengkap, lalu muat ulang setelah pembaruan PWA. Jangan hapus data situs.
+
+## v8.0.3 — Mobile & Accessibility Optimization
+CSS responsif layar <=760px, kontrol sentuh, ukuran input minimal 16px, reduced motion, label pencarian dan deskripsi nama. Tidak mengubah syarat sertifikat atau data. Uji perangkat nyata belum dilakukan. Rollback: gunakan paket v8.0.1 setelah backup.
+
+## v8.0.3
+Panduan 120 menit, capaian, bukti praktik, rubrik formatif, checklist instruktur dan workbook cetak. Bank 72 soal ditinjau secara manual dan diperiksa struktur; tidak diubah agar riwayat nilai tetap konsisten. Workbook tidak menyimpan isian. Rollback: gunakan ZIP v8.0.2.
+
+## v8.0.4
+Validasi header dan dimensi PNG sebelum pratinjau; pemeriksaan cache mencakup workbook; panduan verifikasi admin. Tidak ada perubahan kunci data.
+
+## v8.1 — Stable Classroom Edition (Release Candidate)
+Konsolidasi identitas rilis, cache v8.1, panduan kelas dan prosedur penerimaan/rollback di CLASSROOM-GUIDE.md. Tidak ada perubahan persyaratan sertifikat atau kunci data.
