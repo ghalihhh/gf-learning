@@ -1,4 +1,4 @@
-# GF Digital Academy v6.0
+# GF Digital Academy v7.2
 Kelas PMI Kaohsiung, 3, 10, 17, 24 Januari 2027, pukul 10–12. Instruktur Muhammad Ghalih.
 
 ## Peserta
@@ -91,3 +91,77 @@ Bahan ajar: empat pertemuan, empat jenis bahan, cetak browser dan ekspor TXT. Ku
 - Canvas nyata menghasilkan checklist PNG 1200 × 1807 piksel memakai logo resmi. Tidak ada sertifikat otomatis.
 - Mode cetak terpisah lulus uji perubahan class dan reset afterprint. Tata letak cetak, perangkat iPhone/Android, PWA offline dan unduhan melalui UI perlu diuji di browser nyata; binary Chromium tidak tersedia pada lingkungan pengujian.
 - Sebelum mengganti versi live: deploy ke repo yang benar, pastikan logo muncul dan coba satu peserta fiktif dari awal sampai PNG. Jangan kirim data peserta nyata ke repository publik. Hapus data uji hanya pada profil browser pengujian.
+
+
+## v6.1 — Pusat kompetensi
+18 soal, enam bidang, pre/post dengan instrumen sama, laporan TXT, rekomendasi modul, backup lokal. Evaluasi opsional dan tidak tervalidasi secara psikometrik. Hasil lama tetap terpisah.
+
+## v6.2 Personalized Learning Coach
+Rencana 5/10/20 menit, prioritas skor di bawah 75%, tujuan manual, checklist harian dan ekspor TXT. Preferensi masuk backup utama. Tidak mengubah XP atau sertifikat. Uji sintaks dan logika murni; browser nyata belum diuji.
+
+## v6.4
+Studio proyek: enam proyek, tiga tahapan dan tiga rubrik per proyek, refleksi lokal, ekspor TXT, tautan portofolio. Opsional. Cadangkan sebelum update.
+
+## v6.4
+Pusat kesiapan karier: CV dan surat TXT, latihan wawancara, paspor skor evaluasi, checklist dan rencana karier. Data lokal, termasuk dalam daftar backup. Tidak mengubah sertifikat.
+
+## v6.5 Advanced Instructor Toolkit
+Catatan agregat empat pertemuan, persiapan, rubrik observasi, refleksi, ekspor TXT, backup allowlist. Tidak ada autentikasi atau pengiriman data.
+
+## v6.6
+Evaluasi mutu lokal empat pertemuan, enam indikator, PDCA, ekspor TXT. Bukan survei multi-peserta. Uji browser dan pemulihan backup masih diperlukan.
+
+## v6.7 — Digital Learning Accessibility
+Preferensi lokal kontras, baca nyaman, ukuran teks, pengurangan animasi, gambar dekoratif dan pembacaan suara perangkat. Mode ringan tidak menjamin pengurangan transfer jaringan. Belum diuji pada browser nyata atau pembaca layar.
+
+## v6.8 — Institutional Learning Resources
+10 referensi internal, pencarian, 8 kolom rancangan program, 8 checklist, ekspor TXT dan backup lokal. Template bukan SOP resmi. Tidak ada akun lembaga atau sinkronisasi.
+
+## v6.9
+Diagnostik lokal, pemeriksaan struktur cadangan tanpa pemulihan, cache versi baru. Cadangkan data sebelum update. Rollback: unggah kembali seluruh isi ZIP v6.8 dan terapkan pembaruan PWA; data lokal tidak otomatis dikembalikan. Tidak ada audit keamanan formal.
+
+## v7.0 Enterprise Edition (release candidate)
+Pusat terpadu lima area, 19 pintasan, ringkasan progres inti. Data dan aturan sertifikat lama dipertahankan. Tidak ada akun atau server. Cadangkan data sebelum mengganti delapan file pada root repo. Rollback: pulihkan commit v6.9 dan terapkan pembaruan PWA.
+
+## v7.0.1 — Stability & Regression Testing
+- Normalisasi progres menangani nilai null/non-object.
+- Pemulihan cadangan menangani kegagalan pembacaan awal tanpa menulis data.
+- Cache PWA diperbarui; kunci penyimpanan tetap.
+- Uji Node: empat modul, ambang 2/5 dan 3/5, normalisasi skor, rollback penyimpanan simulasi, kegagalan baca. 40 skrip dan SW lulus pemeriksaan sintaks; ID HTML statis unik.
+- Browser Chromium menolak navigasi file lokal (ERR_BLOCKED_BY_ADMINISTRATOR). Checklist PNG, unduhan, PWA dan regresi UI belum diverifikasi pada versi ini. Release candidate; jangan mengganti versi aktif sebelum uji perangkat.
+- Jalankan `node regression-test.js` untuk mengulang uji logika terisolasi (bukan uji UI).
+- Rollback: cadangkan data, unggah kembali seluruh paket v7.0, periksa pembaruan PWA, uji progres dan checklist.
+
+## v7.0.2 Mobile Experience & PWA Validation
+- Tambahan kontrol sentuh, ukuran input mobile, safe area dan tautan PNG di tab baru (hanya setelah pratinjau sah).
+- Status jaringan tidak menyatakan internet terverifikasi; pemeriksaan pembaruan dinonaktifkan saat offline.
+- Cache v7.0.2; kunci progres tidak berubah.
+- Uji manual di HTTPS: Android Chrome dan iOS Safari, instalasi, buka ulang offline, kuis, PNG unduh/bagikan/tab baru, perubahan nama membatalkan pratinjau, pembaruan dan pemulihan cadangan. Belum diverifikasi pada perangkat nyata.
+
+## v7.0.3 — Learning Content Quality Review
+Empat studi kasus tambahan pada modul utama, dengan langkah, bukti belajar dan pemeriksaan mandiri. Tidak mengubah soal, kunci, indeks tugas, atau syarat sertifikat. Peninjauan terbatas pada 20 kuis utama; bank soal tambahan belum diaudit substantif. Pengujian perangkat nyata belum dilakukan.
+
+
+## v7.0.4 — Performance & Security Hardening
+- CSP restricts external scripts, connections, objects and form submissions; inline scripts remain necessary. Referrer policy: no-referrer. Not a formal security audit.
+- Checklist PNG uses canvas.toBlob and a shared object URL, with legacy fallback.
+- Backup validation adds object and value-size checks; existing keys and certificate requirements unchanged.
+- Service worker bypasses range requests and uses a new cache version.
+- Test on real browsers before deployment; retain v7.0.3 ZIP and export private backup before upgrading.
+
+## v7.1 Advanced Learning Experience
+Ruang belajar personal: ringkasan topik inti, bookmark, catatan manual, riwayat 20 pelajaran terakhir, pengulangan 1/3/7 hari, mode fokus dalam halaman, target harian dan refleksi terakhir. Simpan catatan sebelum pindah pelajaran. Data lokal gf-study71-v1 masuk daftar backup; bukan syarat sertifikat. Tidak ada notifikasi otomatis atau AI API. Uji browser dan pemulihan data nyata masih diperlukan. Rollback: simpan backup lalu unggah paket v7.0.4 sebelumnya; data fitur baru tidak dibaca versi lama.
+
+
+## v7.2 — Interactive Digital Classroom
+- Delapan skenario situasional (dua per pertemuan): pengelolaan berkas, email, terjemahan AI, CV, poster, video etis, pesan mencurigakan, anggaran fiktif.
+- Setiap kasus menyediakan pilihan, umpan balik, refleksi, bukti praktik yang disarankan, dan panduan diskusi 7 menit. Tuntas pengayaan = pernah menjawab tepat + catatan refleksi tersimpan; tidak menilai kualitas refleksi secara otomatis. Statistik percobaan pertama adalah latihan formatif, bukan nilai resmi.
+- Menu "Kelas interaktif" tersedia dari navigasi, beranda dan Pusat Digital Academy. Filter per pertemuan/status, lanjutkan kasus belum tuntas, akses materi terkait dan unduh catatan TXT. Progres lokal memakai gf-classroom72-v1, termasuk cadangan JSON lama/baru. Tidak ada sinkronisasi kelas atau pengiriman data otomatis.
+- Seluruh materi inti, nama instruktur, logo, jadwal, 12 tugas, empat kuis minimal 3/5, konfirmasi nama dan penyelesaian modul tetap. Checklist PNG hanya bukti belajar yang dikirim peserta kepada admin; bukan sertifikat.
+
+### Validasi v7.2
+- 42 skrip inline dan service worker lulus pemeriksaan sintaks; ID HTML statis unik. Logo/ikon, definisi empat modul dan fungsi penilaian/kelayakan PNG sama byte/teks dengan v7.1.
+- Jalankan `node regression-classroom72.js` dari root paket untuk uji logika aktual HTML dengan DOM/penyimpanan tiruan: delapan kasus, jawaban salah/tepat, pengulangan, refleksi sebagai teks, filter, progres 8/8, ekspor TXT (logika saja), pemulihan data, penyimpanan rusak/terblokir, cadangan lama/baru, empat kuis dan syarat checklist.
+- `node regression-test.js` (fixture regresi lama) juga lulus. Chromium tidak dapat diluncurkan karena biner browser tidak tersedia; tampilan, unduhan perangkat nyata, PNG aktual, PWA offline dan iPhone/Android belum diuji pada rilis ini.
+- Pratinjau HTML mandiri menggunakan logo asli yang disematkan. Untuk PWA, gunakan paket GitHub Pages melalui HTTPS.
+- Cadangkan data belajar secara privat sebelum mengganti seluruh isi repo. Uji dengan peserta fiktif dari awal sampai PNG pada Safari iOS dan Chrome Android. Jangan unggah cadangan peserta ke repo publik. Rollback: pulihkan commit/paket v7.1, perbarui PWA, periksa data; versi lama tidak membaca fitur pengayaan baru.
