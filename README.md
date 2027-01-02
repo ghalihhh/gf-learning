@@ -165,3 +165,29 @@ Ruang belajar personal: ringkasan topik inti, bookmark, catatan manual, riwayat 
 - `node regression-test.js` (fixture regresi lama) juga lulus. Chromium tidak dapat diluncurkan karena biner browser tidak tersedia; tampilan, unduhan perangkat nyata, PNG aktual, PWA offline dan iPhone/Android belum diuji pada rilis ini.
 - Pratinjau HTML mandiri menggunakan logo asli yang disematkan. Untuk PWA, gunakan paket GitHub Pages melalui HTTPS.
 - Cadangkan data belajar secara privat sebelum mengganti seluruh isi repo. Uji dengan peserta fiktif dari awal sampai PNG pada Safari iOS dan Chrome Android. Jangan unggah cadangan peserta ke repo publik. Rollback: pulihkan commit/paket v7.1, perbarui PWA, periksa data; versi lama tidak membaca fitur pengayaan baru.
+
+## v7.3 — Bukti kompetensi
+Delapan keterampilan, rubrik mandiri 0–3, referensi nama berkas (tanpa unggahan), refleksi, ekspor TXT, backup lokal. Opsional; bukan sertifikasi. Simpan sebelum keluar.
+
+## v7.4 — AI Learning Laboratory
+Delapan latihan pilihan tindakan, penyusun prompt lokal, refleksi dan ekspor TXT. Simpan catatan sebelum berpindah. Tidak ada API AI atau sertifikasi tambahan. Backup key gf-ailab74-v1.
+
+## v7.5 Professional Digital Skills
+Enam topik, simulasi SUM, latihan mengetik, catatan dan ekspor TXT. Catatan perlu disimpan sebelum pindah topik. Tidak mengubah syarat sertifikat. Uji browser masih diperlukan.
+
+## v7.6 Multimedia Learning Studio
+Poster preview, contrast ratio, storyboard, six practice guides, local portfolio and TXT export. Save explicitly. No actual video editor or Canva integration. Browser testing pending.
+
+## v7.7 Advanced Career Academy
+CV, surat, lima latihan STAR, tiga frasa Mandarin, rencana 30/90/365 hari, ide usaha, enam indikator mandiri, simpan lokal manual dan ekspor TXT. Kunci gf-career77-v1 termasuk backup. Tidak mengubah kelulusan.
+
+## v7.8 Community Learning Resources
+Sembilan sumber praktik, direktori eksternal, rencana proyek, enam indikator kesiapan, jurnal dampak dan ekspor TXT. Simpan manual, data lokal, opsional. Tautan eksternal belum diverifikasi.
+
+## v7.9 — System Optimization & Quality Assurance
+- Aggregate backup size validation before restore; authorized requests bypass PWA cache.
+- Existing storage keys and curriculum retained.
+- Syntax, static IDs and both Node regression suites passed, including oversized backup rejection. Browser launch timed out; mobile, offline, PNG and actual performance remain unverified. Release candidate; back up before deployment. Rollback: restore v7.8 files and reload online.
+
+## v8.0 Professional Plus Edition (RC)
+Dashboard sepuluh pusat dengan pencarian lokal dan 29 tautan navigasi. Seluruh kunci data dan persyaratan checklist dipertahankan. Backup sebelum pembaruan; unggah semua file ke root GitHub Pages. Rollback: unggah paket v7.9 lengkap dan perbarui cache melalui menu aplikasi. Belum diuji pada browser/perangkat nyata.
